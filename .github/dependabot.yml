@@ -1,23 +1,28 @@
 # Weekly, grouped dependency updates – all PRs target develop (Git Flow).
+# Each ecosystem gets ONE group that covers every dependency (majors included) and at most
+# ONE open PR at a time. Dependabot cannot merge ecosystems, so this is one PR per ecosystem.
+# @types/node stays on the Node runtime major (24 LTS in Dockerfile and CI).
 version: 2
 updates:
   - package-ecosystem: uv
     directory: /backend
     target-branch: develop
     schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 1
     commit-message: { prefix: build, include: scope }
     groups:
-      python-minor-patch:
-        update-types: [minor, patch]
+      python:
+        patterns: ["*"]
 
   - package-ecosystem: npm
     directory: /frontend
     target-branch: develop
     schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 1
     commit-message: { prefix: build, include: scope }
     groups:
-      frontend-minor-patch:
-        update-types: [minor, patch]
+      frontend:
+        patterns: ["*"]
     ignore:
       # @types/node must track the Node runtime (24 LTS in Dockerfile and CI).
       - dependency-name: "@types/node"
@@ -27,6 +32,7 @@ updates:
     directory: /
     target-branch: develop
     schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 1
     commit-message: { prefix: ci, include: scope }
     groups:
       actions:
@@ -36,4 +42,8 @@ updates:
     directory: /
     target-branch: develop
     schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 1
     commit-message: { prefix: build, include: scope }
+    groups:
+      docker:
+        patterns: ["*"]
