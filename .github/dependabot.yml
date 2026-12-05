@@ -1,5 +1,5 @@
 # Weekly dependency updates: ONE pull request covers every ecosystem and every dependency
-# (majors included), via a multi-ecosystem group. All PRs target develop (Git Flow).
+# (majors included), via a multi-ecosystem group. The PR targets develop (Git Flow).
 version: 2
 
 multi-ecosystem-groups:
@@ -7,32 +7,26 @@ multi-ecosystem-groups:
     schedule:
       interval: weekly
       day: monday
+    target-branch: develop
+    commit-message: { prefix: build, include: scope }
 
 updates:
   - package-ecosystem: uv
     directory: /backend
-    target-branch: develop
     multi-ecosystem-group: all-dependencies
     patterns: ["*"]
-    commit-message: { prefix: build, include: scope }
 
   - package-ecosystem: npm
     directory: /frontend
-    target-branch: develop
     multi-ecosystem-group: all-dependencies
     patterns: ["*"]
-    commit-message: { prefix: build, include: scope }
 
   - package-ecosystem: github-actions
     directory: /
-    target-branch: develop
     multi-ecosystem-group: all-dependencies
     patterns: ["*"]
-    commit-message: { prefix: ci, include: scope }
 
   - package-ecosystem: docker
     directory: /
-    target-branch: develop
     multi-ecosystem-group: all-dependencies
     patterns: ["*"]
-    commit-message: { prefix: build, include: scope }
