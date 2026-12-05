@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1.10
 # Multi-stage build: Vue SPA + uv-managed FastAPI/PyTorch app in one slim, non-root image.
 
-ARG PYTHON_VERSION=3.13
-ARG NODE_VERSION=24
-ARG UV_VERSION=0.13.7
-ARG PNPM_VERSION=12.3.4
+ARG PYTHON_VERSION=3.14
+ARG NODE_VERSION=26
+ARG UV_VERSION=0.13.13
+ARG PNPM_VERSION=12.26.0
 
 # ---- uv binary (pinned) ------------------------------------------------------
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv

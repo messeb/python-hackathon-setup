@@ -4,15 +4,15 @@ version = "0.1.0"
 description = "FastAPI backend with LLM and PyTorch endpoints"
 license = "MIT"
 authors = [{ name = "Sebastian Messingfeld", email = "sebastian@messeb.com" }]
-requires-python = ">=3.13,<3.14"
+requires-python = ">=3.14,<3.15"
 dependencies = [
-    "anthropic>=0.70",
-    "fastapi>=0.120",
-    "numpy>=2.5.4",
-    "openai>=2.0",
-    "pydantic-settings>=2.10",
-    "torch>=2.9",
-    "uvicorn[standard]>=0.38",
+    "anthropic>=2.17.0",
+    "fastapi>=0.165.2",
+    "numpy>=2.5.5",
+    "openai>=3.65.0",
+    "pydantic-settings>=2.16.4",
+    "torch>=2.15.0",
+    "uvicorn[standard]>=0.55.0",
 ]
 
 [project.scripts]
@@ -20,11 +20,11 @@ app = "app.main:run"
 
 [dependency-groups]
 dev = [
-    "httpx>=0.28",
-    "mypy>=1.18",
-    "pytest>=8.4",
-    "pytest-cov>=7.0",
-    "ruff>=0.17",
+    "httpx>=0.29.0",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
 ]
 
 [build-system]
@@ -44,7 +44,7 @@ explicit = true
 # --- Ruff --------------------------------------------------------------------
 [tool.ruff]
 line-length = 100
-target-version = "py313"
+target-version = "py314"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
@@ -65,7 +65,7 @@ docstring-code-format = true
 
 # --- Mypy --------------------------------------------------------------------
 [tool.mypy]
-python_version = "3.13"
+python_version = "3.14"
 strict = true
 plugins = ["pydantic.mypy"]
 files = ["src", "tests"]

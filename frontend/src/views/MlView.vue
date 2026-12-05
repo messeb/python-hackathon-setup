@@ -73,8 +73,7 @@ onMounted(async () => {
       <textarea id="points" v-model="points" rows="5" />
       <button type="button" @click="computeRegression">Fit</button>
       <p v-if="fit">
-        y = <strong>{{ fit.slope.toFixed(3) }}</strong
-        >·x +
+        y = <strong>{{ fit.slope.toFixed(3) }}</strong>·x +
         <strong>{{ fit.intercept.toFixed(3) }}</strong>
         <span class="muted"> (MSE {{ fit.final_loss.toFixed(4) }})</span>
       </p>

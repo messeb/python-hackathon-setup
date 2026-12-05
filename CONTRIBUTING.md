@@ -2,7 +2,7 @@
 
 1. Read the branching and release rules in **[docs/GIT_FLOW.md](docs/GIT_FLOW.md)**.
 2. Set up: `make install && make hooks` (needs [uv](https://docs.astral.sh/uv/) ≥ 0.13,
-   Node 24 and pnpm 12).
+   Node 26 and pnpm 12).
 3. Branch from `develop`: `feature/<ticket>-<slug>` or `bugfix/<ticket>-<slug>`.
 4. Run `make check` before pushing. CI runs the same gates.
 5. Open a PR into `develop`. The title must be a [Conventional Commit](https://www.conventionalcommits.org/)
