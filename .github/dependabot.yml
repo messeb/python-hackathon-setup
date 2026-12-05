@@ -20,6 +20,10 @@ updates:
     directory: /frontend
     multi-ecosystem-group: all-dependencies
     patterns: ["*"]
+    ignore:
+      # TypeScript stays on 6.0 (npm alias of @typescript/typescript6). TypeScript 7 has no
+      # JS API that vue-tsc or typescript-eslint can load yet. Keep this until they support it.
+      - dependency-name: "typescript"
 
   - package-ecosystem: github-actions
     directory: /

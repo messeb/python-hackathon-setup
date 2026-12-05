@@ -14,7 +14,7 @@ A production-ready starter for AI hackathons and beyond:
 
 | Layer | Stack |
 |---|---|
-| Backend | Python 3.13 · uv · FastAPI · Pydantic v2 · pydantic-settings · Uvicorn |
+| Backend | Python 3.14 · uv · FastAPI · Pydantic v2 · pydantic-settings · Uvicorn |
 | LLM | Anthropic Claude (official SDK, default model `claude-opus-5-5`) · any OpenAI-compatible server (OpenAI, Ollama, vLLM, LM Studio, LiteLLM) · offline `fake` provider |
 | ML | PyTorch (CPU wheels via a dedicated uv index; GPU is a one-line change) |
 | Frontend | Vue 3 · Vite · TypeScript · Pinia · Vue Router · Vitest |

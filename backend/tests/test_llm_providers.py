@@ -49,7 +49,7 @@ class _StreamCtx:
         self.text_stream = _aiter(*chunks)
         self._final = final
 
-    async def __aenter__(self) -> "_StreamCtx":
+    async def __aenter__(self) -> _StreamCtx:
         return self
 
     async def __aexit__(self, *exc: object) -> None:
