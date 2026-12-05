@@ -1,3 +1,6 @@
+minimumReleaseAgeExclude:
+  - "@vue/language-core@3.4.0"
+  - vue-tsc@3.4.0
 # pnpm settings for the frontend package.
 overrides:
   # GHSA-g3hv-75wg-m249 / GHSA-3g3m-2fjr-6pw4: transitive (dev-only) via eslint & js-beautify.

@@ -1,49 +1,38 @@
-# Weekly, grouped dependency updates – all PRs target develop (Git Flow).
-# Each ecosystem gets ONE group that covers every dependency (majors included) and at most
-# ONE open PR at a time. Dependabot cannot merge ecosystems, so this is one PR per ecosystem.
-# @types/node stays on the Node runtime major (24 LTS in Dockerfile and CI).
+# Weekly dependency updates: ONE pull request covers every ecosystem and every dependency
+# (majors included), via a multi-ecosystem group. All PRs target develop (Git Flow).
 version: 2
+
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: weekly
+      day: monday
+
 updates:
   - package-ecosystem: uv
     directory: /backend
     target-branch: develop
-    schedule: { interval: weekly, day: monday }
-    open-pull-requests-limit: 1
+    multi-ecosystem-group: all-dependencies
+    patterns: ["*"]
     commit-message: { prefix: build, include: scope }
-    groups:
-      python:
-        patterns: ["*"]
 
   - package-ecosystem: npm
     directory: /frontend
     target-branch: develop
-    schedule: { interval: weekly, day: monday }
-    open-pull-requests-limit: 1
+    multi-ecosystem-group: all-dependencies
+    patterns: ["*"]
     commit-message: { prefix: build, include: scope }
-    groups:
-      frontend:
-        patterns: ["*"]
-    ignore:
-      # @types/node must track the Node runtime (24 LTS in Dockerfile and CI).
-      - dependency-name: "@types/node"
-        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
     target-branch: develop
-    schedule: { interval: weekly, day: monday }
-    open-pull-requests-limit: 1
+    multi-ecosystem-group: all-dependencies
+    patterns: ["*"]
     commit-message: { prefix: ci, include: scope }
-    groups:
-      actions:
-        patterns: ["*"]
 
   - package-ecosystem: docker
     directory: /
     target-branch: develop
-    schedule: { interval: weekly, day: monday }
-    open-pull-requests-limit: 1
+    multi-ecosystem-group: all-dependencies
+    patterns: ["*"]
     commit-message: { prefix: build, include: scope }
-    groups:
-      docker:
-        patterns: ["*"]

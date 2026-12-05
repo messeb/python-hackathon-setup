@@ -2,7 +2,7 @@
 # Multi-stage build: Vue SPA + uv-managed FastAPI/PyTorch app in one slim, non-root image.
 
 ARG PYTHON_VERSION=3.13
-ARG NODE_VERSION=24
+ARG NODE_VERSION=26
 ARG UV_VERSION=0.13.13
 ARG PNPM_VERSION=12.26.0
 

@@ -23,7 +23,7 @@ A production-ready starter for AI hackathons and beyond:
 
 ## Quick start
 
-Prerequisites: [uv](https://docs.astral.sh/uv/) ≥ 0.13, Node 24 and pnpm 12. Docker is optional.
+Prerequisites: [uv](https://docs.astral.sh/uv/) ≥ 0.13, Node 26 and pnpm 12. Docker is optional.
 
 ```bash
 make install          # uv sync + pnpm install
